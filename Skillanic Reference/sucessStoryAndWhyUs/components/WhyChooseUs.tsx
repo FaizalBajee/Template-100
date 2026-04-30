@@ -39,7 +39,6 @@ export function WhyChooseUs() {
           <SectionHeader
             title="Why Choose Skillanic?"
             subtitle="We don't just teach — we transform careers with a hands-on, industry-driven approach that competitors simply can't match."
-            accentDot={true}
           />
         </div>
 

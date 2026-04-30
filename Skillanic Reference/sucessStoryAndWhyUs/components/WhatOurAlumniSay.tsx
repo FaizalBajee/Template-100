@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { AlumniCard } from './AlumniCard';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { SectionHeader } from './SectionHeader';
 
 interface Alumni {
   id: string;
@@ -85,31 +86,25 @@ export function WhatOurAlumniSay() {
     <section className="py-16 md:py-24 px-4 md:px-8 bg-white">
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-12 md:mb-16">
-          {/* Title */}
-          <div>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">What Our Alumni Say</h2>
-          </div>
-
-          {/* Subtitle */}
-          <div>
-            <p className="text-gray-600 text-lg leading-relaxed">
-              Real stories. Real transformations. Hear directly from our learners who upskilled
+        <div className="mb-12 md:mb-16">
+          <SectionHeader
+            title="What Our Alumni Say"
+            subtitle="Real stories. Real transformations. Hear directly from our learners who upskilled
               with Skillanic, built confidence, and successfully launched their dream careers in
-              tech.
-            </p>
-          </div>
+              tech."
+          />
         </div>
 
         {/* Carousel Section */}
         <div className="relative">
           {/* Embla Carousel */}
-          <div className="overflow-hidden" ref={emblaRef}>
-            <div className="flex gap-6 md:gap-8">
-              {ALUMNI_DATA.map((alumni) => (
+          {/* Horizontal Auto Scroll */}
+          <div className="overflow-hidden">
+            <div className="flex gap-6 md:gap-8 animate-scroll w-max hover:[animation-play-state:paused]">
+              {[...ALUMNI_DATA, ...ALUMNI_DATA].map((alumni, index) => (
                 <div
-                  key={alumni.id}
-                  className="flex-[0_0_100%] sm:flex-[0_0_calc(50%-12px)] md:flex-[0_0_calc(33.333%-16px)] min-w-0"
+                  key={index}
+                  className="min-w-[300px] sm:min-w-[320px] max-w-[340px] flex-shrink-0"
                 >
                   <AlumniCard
                     name={alumni.name}
@@ -121,26 +116,6 @@ export function WhatOurAlumniSay() {
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* Navigation Buttons - Hidden on Mobile, Visible on Tablet+ */}
-          <div className="hidden sm:flex absolute -right-20 top-1/2 -translate-y-1/2 gap-3">
-            <button
-              onClick={scrollPrev}
-              disabled={!canScrollPrev}
-              aria-label="Previous testimonials"
-              className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
-            >
-              <ChevronLeft className="w-5 h-5 text-gray-600" />
-            </button>
-            <button
-              onClick={scrollNext}
-              disabled={!canScrollNext}
-              aria-label="Next testimonials"
-              className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
-            >
-              <ChevronRight className="w-5 h-5 text-gray-600" />
-            </button>
           </div>
         </div>
 
