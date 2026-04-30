@@ -1,5 +1,7 @@
 import { WhyChooseUs } from '@/components/WhyChooseUs';
 import { SuccessStories } from '@/components/SuccessStories';
+import { WhatOurAlumniSay } from '@/components/WhatOurAlumniSay';
+
 
 export default function Home() {
   return (
@@ -9,6 +11,9 @@ export default function Home() {
 
       {/* Success Stories Section */}
       <SuccessStories />
+
+      {/* What Our Alumni Say Section */}
+      <WhatOurAlumniSay />
     </main>
   );
 }
